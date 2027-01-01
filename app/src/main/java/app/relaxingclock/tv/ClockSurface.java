@@ -88,7 +88,7 @@ public final class ClockSurface extends FrameLayout {
             }
         });
         addView(web, new LayoutParams(-1,-1));
-        if (prefs.getBoolean("offlineOnly",false)) fallback(); else loadWebsite();
+        loadWebsite();
         handler.postDelayed(drift, 60000);
     }
     private int dp(int n) { return Math.round(n * getResources().getDisplayMetrics().density); }
@@ -129,7 +129,6 @@ public final class ClockSurface extends FrameLayout {
     private static WebResourceResponse empty(){ return response("text/plain",""); }
     public void loadWebsite() {
         if(closed)return;
-        prefs.edit().putBoolean("offlineOnly",false).apply();
         offline=false; handler.removeCallbacks(timeout); handler.postDelayed(timeout,18000);
         web.loadUrl(ORIGIN+"/");
     }
@@ -138,7 +137,6 @@ public final class ClockSurface extends FrameLayout {
         offline=true; handler.removeCallbacks(timeout); web.stopLoading();
         web.loadUrl("https://appassets.androidplatform.net/offline.html");
     }
-    public void useOffline() { prefs.edit().putBoolean("offlineOnly",true).apply(); fallback(); }
     private void applyOffline() {
         web.evaluateJavascript("window.configure("+prefs.getBoolean("twelve",false)+",'"+accent()+"',"+prefs.getInt("style",0)+","+prefs.getBoolean("pitchBlack",false)+");",null);
     }

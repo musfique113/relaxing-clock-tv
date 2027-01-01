@@ -8,7 +8,7 @@ An independent Android/Google TV app and screensaver for https://relaxingclock-c
 - **OK / Enter / Menu** opens Options.
 - **Left / Right** changes clock style. Options also provides the six website styles, 12/24-hour format, accent colours, preview, and reload.
 - **Pitch black background** removes the decorative backdrop and uses pure `#000000` in both the website and offline clock. The selection also applies to screensaver mode.
-- **Use offline clock** switches immediately to the built-in digital/analog clock. **Reload website** returns to the website.
+- **Reload website** retries loading the website, including when the automatic offline fallback is showing.
 - **Make default screensaver** selects this app; it preserves the previous selection.
 - **Restore previous screensaver** restores the saved selection.
 - In the actual screensaver, any normal remote interaction exits. The preview also exits on any key.
