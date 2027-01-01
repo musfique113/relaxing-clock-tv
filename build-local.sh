@@ -19,7 +19,7 @@ PY
 "$tools_dir/aapt2" compile --dir "$project_dir/app/src/main/res" -o "$build_dir/resources.zip"
 "$tools_dir/aapt2" link -I "$sdk_dir/platforms/android-35/android.jar" \
   --manifest "$build_dir/AndroidManifest.xml" --java "$build_dir/generated" \
-  --min-sdk-version 26 --target-sdk-version 35 --version-code 1 --version-name 1.0 \
+  --min-sdk-version 26 --target-sdk-version 35 --version-code 2 --version-name 1.0.0 \
   -A "$project_dir/app/src/main/assets" -o "$build_dir/unsigned.apk" "$build_dir/resources.zip"
 python3 - "$java_dir" "$sdk_dir" "$project_dir" "$build_dir" "$tools_dir" <<'PY'
 import pathlib,subprocess,sys

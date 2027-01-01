@@ -59,7 +59,7 @@ public class ClockActivity extends Activity {
                 case 5: prefs.edit().putBoolean("pitchBlack",!prefs.getBoolean("pitchBlack",false)).apply();clock.settingsChanged();break;
                 case 6: restoreDefault();break;
                 case 7: clock.loadWebsite();break;
-                case 8: new AlertDialog.Builder(this).setTitle("Relaxing Clock TV 1.0").setMessage("Clock visuals from relaxingclock-com.netlify.app, created by mijorus. This independent TV app is not affiliated with that website.\n\nUse Left/Right to change style. Press OK for options. In screensaver mode, any remote button exits.\n\nOnline styles use the website. An offline digital/analog clock appears if it cannot load. Visuals only; music is not loaded. Gentle movement helps reduce static display wear.\n\n"+active).setPositiveButton("Close",null).show();break;
+                case 8: new AlertDialog.Builder(this).setTitle("Relaxing Clock TV 1.0.0").setMessage("Clock visuals from relaxingclock-com.netlify.app, created by mijorus. This independent TV app is not affiliated with that website.\n\nUse Left/Right to change style. Press OK for options. In screensaver mode, any remote button exits.\n\nOnline styles use the website. An offline digital/analog clock appears if it cannot load. Visuals only; music is not loaded. Gentle movement helps reduce static display wear.\n\n"+active).setPositiveButton("Close",null).show();break;
             }
         }).setNegativeButton("Back to clock",null).create();
         dialog.show();
