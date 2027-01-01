@@ -1,0 +1,23 @@
+(function () {
+  if (window.tvClockPrepared) return;
+  window.tvClockPrepared = true;
+  const css = document.createElement('style');
+  css.textContent = `
+    html,body{height:100%!important;overflow:hidden!important;cursor:none!important}
+    #clock{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;transform:none!important;filter:none!important}
+    #clock>:not(#big-clock){display:none!important}
+    #big-clock{opacity:1!important;filter:none!important}
+    #app>main>:not(.h-screen),footer,iframe,audio,video{display:none!important}
+    .datebox{display:block!important;opacity:1!important;visibility:visible!important;top:100%!important;margin-top:20px!important}
+    div.fixed.pointer-events-none.bg-tertiary{display:none!important}
+    button{pointer-events:none!important}
+  `;
+  document.head.appendChild(css);
+  if (window.tvPitchBlack) {
+    const black = document.createElement('style');
+    black.textContent = `html,body,#app,main,#clock{background:#000!important}#flob3{display:none!important}`;
+    document.head.appendChild(black);
+  }
+  document.querySelectorAll('audio,video,iframe').forEach(e => e.remove());
+  document.addEventListener('contextmenu',e => e.preventDefault());
+})();
